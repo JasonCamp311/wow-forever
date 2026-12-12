@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forever Coach</title>
+<meta name="description" content="Drop in your WoWState file and get your WoW Forever route, upcoming class unlocks and a list of what to fix. Plus an in-game addon that does the same.">
+<meta name="theme-color" content="#0a1220">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cinzel+Decorative:wght@700;900&family=Alegreya:ital,wght@0,400;0,600;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=202612120010">
+<link rel="stylesheet" href="pages.css?v=202612120010">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l4 10 10 4-10 4-4 10-4-10-10-4 10-4z' fill='%23ffd479'/%3E%3C/svg%3E">
+</head>
+<body data-page="coach" class="subpage">
+<a class="skip" href="#main">Skip to the guide</a>
+<nav class="actionbar shown" aria-label="Pages">
+  <a href="index.html" class="brand"><span class="brand-star" aria-hidden="true"></span><span class="brand-text">Forever Field Guide</span></a>
+  <ul class="pagelinks">
+    <li><a href="index.html">Setup</a></li>
+    <li><a href="classes.html">Classes</a></li>
+    <li><a href="professions.html">Professions</a></li>
+    <li><a href="pets.html">Pets</a></li>
+    <li><a href="leveling.html">Leveling<span class="long"> 1–60</span></a></li>
+    <li><a href="endgame.html">Level 60</a></li>
+    <li><a href="coach.html" aria-current="page">Coach</a></li>
+  </ul>
+</nav>
+
+<header class="pagehead">
+  <p class="hero-kicker">Your character, read from the game</p>
+  <h1 class="title"><span class="title-line">Coach</span></h1>
+  <p class="lede">Give it your WoWState file and it tells you where to quest at your level, what your class unlocks next, and what is holding your character back.</p>
+</header>
+<main id="main">
+  <section class="chapter tight">
+    <div class="frame explainer" data-reveal>
+      <h2>1. Get the file</h2>
+      <ul>
+        <li>Install the <a href="https://github.com/briansunter/wow-state">WoWState addon</a> (also on CurseForge; pick the WoW Forever file). It has no window: it saves your character to a file.</li>
+        <li>In game, open your bank and each profession window once, then type <button type="button" class="chip-cmd" data-cmd="/wowstate">/wowstate</button> and <button type="button" class="chip-cmd" data-cmd="/reload">/reload</button>. The game only writes the file on a reload or logout.</li>
+        <li>The file is <code>World of Warcraft\_forever_\WTF\Account\YOUR-ACCOUNT\SavedVariables\WoWState.lua</code>.</li>
+      </ul>
+      <h2 style="margin-top:1.2rem">2. Drop it here</h2>
+      <label class="dropzone" id="drop">
+        <input type="file" id="file" accept=".lua,text/plain">
+        <strong>Drop WoWState.lua here</strong> or click to choose it
+        <span class="hint">It is read by this page in your browser. Nothing is uploaded or stored except your race, class and level, which stay on this device so the leveling guide opens at the right place.</span>
+      </label>
+      <p class="coach-error verify" id="coach-error" hidden></p>
+    </div>
+
+    <div id="coach-out" aria-live="polite"></div>
+
+    <div class="frame explainer" id="addon" data-reveal>
+      <h2>The same thing in game: Forever Coach <span class="new">beta</span></h2>
+      <p>A small addon that reads the same WoWState snapshot while you play. Type <code>/coach</code> for a window with your current route step, the class unlocks coming in the next few levels, and the fix-it list. It also speaks up in chat when you level.</p>
+      <p><a class="pick" href="addon/ForeverCoach.zip" download>Download ForeverCoach.zip</a></p>
+      <ul>
+        <li>Unzip it into <code>World of Warcraft\_forever_\Interface\AddOns</code>, so you have an <code>AddOns\ForeverCoach</code> folder next to <code>AddOns\WoWState</code>.</li>
+        <li>Restart the game (a /reload does not pick up a new addon) and tick <strong>Forever Coach</strong> in the AddOns list. It needs WoWState.</li>
+        <li><code>/coach</code> opens the window, <code>/coach now</code> prints the short version to chat, <code>/coach reset</code> recentres the window.</li>
+        <li>Gear, quests and professions are as fresh as WoWState's last snapshot. If something looks old, type <code>/wowstate</code> and press Refresh.</li>
+      </ul>
+      <p class="verify" id="addon-status">Beta: the logic is tested outside the game against real WoWState files, but nobody has run this build in the Forever client yet. If it throws an error, tell whoever sent you this page what the red text says.</p>
+      <p class="note">It only reads data and draws a window. It does not automate anything, so it is within Blizzard's addon rules.</p>
+    </div>
+  </section>
+  <footer>
+    <p>Checked against Blizzard, Wowhead, Icy Veins and Warcraft Tavern on <span class="updated"></span>. Blizzard still tunes Forever every week; anything marked "verify in game" had one source or sources that disagreed.</p>
+    <p>Fan-made and unofficial. Not affiliated with or endorsed by Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment.</p>
+  </footer>
+</main>
+<div class="banner" role="status" aria-live="polite"><span class="banner-text"></span></div>
+<div class="fct" aria-hidden="true"></div>
+<script src="guide-data.js?v=202612120010"></script>
+<script src="leveling60-data.js?v=202612120010"></script>
+<script src="class60-data.js?v=202612120010"></script>
+<script src="build-data.js?v=202612120010"></script>
+<script src="endgame-data.js?v=202612120010"></script>
+<script src="lua-sv.js?v=202612120010"></script>
+<script src="coach.js?v=202612120010"></script>
+<script src="pages.js?v=202612120010"></script>
+<script src="coach-page.js?v=202612120010"></script>
+</body>
+</html>

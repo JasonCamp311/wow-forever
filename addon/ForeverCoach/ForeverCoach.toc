@@ -1,0 +1,11 @@
+## Interface: 16001
+## Title: Forever Coach
+## Notes: Your route, upcoming class unlocks and a fix-it list, read from your WoWState snapshot. /coach
+## Author: Forever Field Guide
+## Version: 0.1.0-beta
+## Dependencies: WoWState
+## SavedVariables: ForeverCoachDB
+## X-Website: https://jasoncamp311.github.io/wow-forever/coach.html
+
+Data.lua
+Core.lua

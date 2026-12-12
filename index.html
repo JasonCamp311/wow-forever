@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cinzel+Decorative:wght@700;900&family=Alegreya:ital,wght@0,400;0,600;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202611081500">
-<link rel="stylesheet" href="pages.css?v=202611081500">
+<link rel="stylesheet" href="style.css?v=202612120010">
+<link rel="stylesheet" href="pages.css?v=202612120010">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l4 10 10 4-10 4-4 10-4-10-10-4 10-4z' fill='%23ffd479'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -28,10 +28,13 @@
     <li><a href="#sources"><kbd>6</kbd><span>Lore</span></a></li>
   </ol>
   <ul class="pagelinks">
+    <li><a href="index.html">Setup</a></li>
     <li><a href="classes.html">Classes</a></li>
     <li><a href="professions.html">Professions</a></li>
     <li><a href="pets.html">Pets</a></li>
-    <li><a href="leveling.html">Leveling<span class="long"> 1–20</span></a></li>
+    <li><a href="leveling.html">Leveling<span class="long"> 1–60</span></a></li>
+    <li><a href="endgame.html">Level 60</a></li>
+    <li><a href="coach.html">Coach</a></li>
   </ul>
 </nav>
 
@@ -141,7 +144,7 @@
     <div class="cursed">
       <article class="frame curse" data-reveal>
         <h3>ReShade</h3>
-        <p>Modern WoW has blocked ReShade's <code>dxgi.dll</code> since 2025, players report bans, and Forever runs on the same client. The commands above get most of the same look safely.</p>
+        <p>Injecting ReShade's <code>dxgi.dll</code> breaks Blizzard's terms, the retail client has blocked it on and off since 2025, and Blizzard's forum guidance says render injectors can trigger the anti-cheat. We found no confirmed bans, but it isn't worth the account. The commands above get most of the same look safely.</p>
       </article>
       <article class="frame curse" data-reveal>
         <h3>NVIDIA filters workaround</h3>
@@ -220,7 +223,7 @@
       <article class="item rare" data-reveal>
         <h3>Deadly Boss Mods</h3>
         <p class="item-meta">Binds when installed · Combat</p>
-        <p>Boss timers and warnings, with the Vanilla raid and Forever dungeon modules. Raids open 9 December.</p>
+        <p>Boss timers and warnings, with the Vanilla raid and Forever dungeon modules. Raids opened 9 December.</p>
         <p class="item-use">Use: <code>/dbm</code></p>
       </article>
       <article class="item rare" data-reveal>
@@ -232,7 +235,7 @@
       <article class="item rare" data-reveal>
         <h3>ForeverThreat</h3>
         <p class="item-meta">Binds when installed · Combat</p>
-        <p>Omen-style threat meter made for Forever, with a pull warning. Forever has no built-in threat display.</p>
+        <p>Omen-style threat meter made for Forever, with a pull warning. The game has no threat meter of its own, only an Aggro Display option on nameplates (Options, Nameplates).</p>
         <p class="item-use">Use: <code>/ft</code></p>
       </article>
       <article class="item epic" data-reveal>
@@ -248,16 +251,16 @@
         <p class="item-use">Use: <code>/pawn</code></p>
       </article>
       <article class="item rare" data-reveal>
-        <h3>AtlasLoot Forever</h3>
+        <h3>AtlasLoot Classic Forever</h3>
         <p class="item-meta">Binds when installed · Gear</p>
         <p>Loot tables by boss with BiS tooltips. Plan which dungeon drops your next upgrade.</p>
-        <p class="item-use">Use: <code>/atlasloot</code></p>
-        <p class="item-flavor">"The one by Sliccer. The old AtlasLootClassic has no Forever file."</p>
+        <p class="item-use">Use: <code>/al</code></p>
+        <p class="item-flavor">"Sliccer's AtlasLoot Classic Forever, updated daily. His older 'AtlasLoot Forever' project stopped on 6 November."</p>
       </article>
       <article class="item epic" data-reveal>
         <h3>ForeverWisp</h3>
         <p class="item-meta">Binds when installed · Leveling</p>
-        <p>Free 1–20 route with an arrow for all eight starting areas, including both Skyborne sides, with class quests, dungeon trips and talent picks.</p>
+        <p>Free route to 20 with an arrow for all eight starting areas, including both Skyborne sides, with class quests, dungeon trips, talent picks and gathering guides to skill 150. Its 20–50 routes are paid packs.</p>
         <p class="item-use">Use: <code>/wisp</code></p>
       </article>
       <article class="item epic" data-reveal>
@@ -275,7 +278,7 @@
       <article class="item rare" data-reveal>
         <h3>RestedXP Guide</h3>
         <p class="item-meta">Binds when installed · Leveling</p>
-        <p>Step-by-step route with an arrow. The free route runs to about 20 (Alliance) or 22 (Horde), which pairs with the leveling guide here.</p>
+        <p>Step-by-step route with an arrow. Free to 20; the full guide is paid (about $30 a faction, $45 for both). After 20, the leveling guide here carries on to 60 for free.</p>
         <p class="item-use">Use: <code>/rxp</code></p>
       </article>
       <article class="item uncommon" data-reveal>
@@ -314,16 +317,18 @@
         <ul>
           <li><strong>Platynator</strong> or <strong>Plater</strong> for nameplates you can restyle.</li>
           <li><strong>EllesmereUI</strong> or <strong>ElvUI</strong> to replace the whole interface. Try Edit Mode first.</li>
-          <li><strong>Guidelime</strong> for free leveling routes once RestedXP's free route ends at 20.</li>
+          <li><strong>Guidelime</strong> for a free route arrow past 20. It is only an engine: it needs Questie and a guide pack (TUGs covers both factions, Sage is Alliance only).</li>
+          <li><strong>Details!</strong> has a Forever build if you want more than the built-in Damage Meter. <strong>BigWigs</strong> is the alternative to DBM.</li>
+          <li><strong>ForeverCoach</strong>, this site's own beta addon: your route and a fix-it list in game. See the <a href="coach.html#addon">Coach page</a>.</li>
         </ul>
       </div>
       <div data-reveal>
-        <h3>No Forever version yet</h3>
+        <h3>No official Forever version, and what to use</h3>
         <ul>
-          <li>WeakAuras (community forks exist, expect breakage)</li>
-          <li>Postal</li>
-          <li>OmniCC</li>
-          <li>Recount</li>
+          <li><strong>WeakAuras:</strong> blocked by the client's combat API limits. Use the built-in Cooldown Manager (<code>/cdm</code>), TellMeWhen, or the ForeverAuras fork.</li>
+          <li><strong>OmniCC:</strong> turn on Options, Action Bars, Show Numbers for Cooldowns.</li>
+          <li><strong>Postal:</strong> the mailbox has its own Open All button now.</li>
+          <li><strong>Recount:</strong> "Recount - Revived" has a Forever build.</li>
         </ul>
       </div>
     </div>
@@ -333,17 +338,18 @@
     <div class="chapter-head">
       <p class="chapter-num" aria-hidden="true">V</p>
       <h2 id="next-h">Guides</h2>
-      <p class="chapter-sub">Class guides and a leveling guide for every race and class are up. More to come.</p>
+      <p class="chapter-sub">Everything from your first quest to your first raid.</p>
     </div>
     <ul class="gateway">
-      <li class="frame" data-reveal><a href="classes.html"><h3>Class guides</h3><p>All nine classes: what each spec does after the 2 November changes, which one to level as, and your talent points for 10–20.</p><span class="go">Open the class guides →</span></a></li>
+      <li class="frame" data-reveal><a href="classes.html"><h3>Class guides</h3><p>All nine classes: what each spec does after the 2 November changes, which one to level as, the talent order from 10 to 60, and how to fight.</p><span class="go">Open the class guides →</span></a></li>
       <li class="frame" data-reveal><a href="professions.html"><h3>Professions</h3><p>Which two professions to take for your class, what Forever changed, camp objects, and cheap leveling routes.</p><span class="go">Pick your professions →</span></a></li>
       <li class="frame" data-reveal><a href="pets.html"><h3>Hunter pets</h3><p>The best pet for leveling, dungeons and PvP, where to tame it, keeping it happy, and how death works for you and your pet.</p><span class="go">Find your pet →</span></a></li>
-      <li class="frame" data-reveal><a href="leveling.html"><h3>Leveling 1–20</h3><p>Pick your race and class for a route from your starting zone, with class quests, dungeons, and the addon to open at each step.</p><span class="go">Plan your 1–20 →</span></a></li>
+      <li class="frame" data-reveal><a href="leveling.html"><h3>Leveling 1–60</h3><p>Pick your race and class for a route from your starting zone to the cap, with class quests, all the new dungeons, and the addon to open at each step.</p><span class="go">Plan your route →</span></a></li>
+      <li class="frame" data-reveal><a href="endgame.html"><h3>Level 60</h3><p>The three raids, Onyxia attunement, the order to gear up in, hit caps, consumables, and the best spec for every class.</p><span class="go">Get raid-ready →</span></a></li>
+      <li class="frame" data-reveal><a href="coach.html"><h3>Coach</h3><p>Drop in your WoWState file and get your route at your level plus a list of what to fix. There is an in-game addon too.</p><span class="go">Check my character →</span></a></li>
     </ul>
     <ul class="upcoming" style="margin-top:1.4rem">
       <li class="frame" data-reveal><h3>Profession routes to 300</h3><p>Full 1–300 crafting routes for each profession.</p></li>
-      <li class="frame" data-reveal><h3>Leveling 20–30</h3><p>The next stretch of every race and class route.</p></li>
       <li class="frame" data-reveal><h3>Before and after</h3><p>Screenshots of each command in Elwynn and the Barrens.</p></li>
     </ul>
   </section>
@@ -383,6 +389,6 @@
 
 <div class="banner" role="status" aria-live="polite"><span class="banner-text"></span></div>
 <div class="fct" aria-hidden="true"></div>
-<script src="app.js?v=202611081500"></script>
+<script src="app.js?v=202612120010"></script>
 </body>
 </html>

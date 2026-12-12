@@ -105,7 +105,8 @@
         var star = s[0] === c.level ? ' <span class="lvl-pick">Level as this</span>' : "";
         return '<li class="spec' + (s[0] === c.level ? " picked" : "") + '"><h4>' + s[0] + star + "</h4><p class=\"roles\">" + roleBadges(s[1]) + "</p><p>" + s[2] + "</p></li>";
       }).join("");
-      var talents = c.talents.rows.map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>"; }).join("");
+      var talents = talentTable(c, 8);
+      var E = F.endgame && F.endgame.classes[k];
       var allRaces = raceList(k);
       var raceLinks = allRaces.map(function (r) {
         return '<a class="race-link" href="leveling.html#' + r + "-" + k + '">' + raceName(r) + (F.races[r].newCombo.indexOf(k) !== -1 ? ' <span class="new">new</span>' : "") + "</a>";
@@ -118,22 +119,35 @@
         '<ul class="specs">' + specs + "</ul>" +
         '<div class="classcard-grid">' +
           '<section><h3>Leveling as ' + c.level + "</h3><p>" + c.levelWhy + "</p>" +
-            "<table class=\"talents\"><thead><tr><th scope=\"col\">Level</th><th scope=\"col\">Talent points</th></tr></thead><tbody>" + talents + "</tbody></table>" +
-            (c.talents.exact ? "" : '<p class="note">Icy Veins publishes this one as a priority list, not point by point. Fill the tiers in the order shown.</p>') +
+            talents +
+            (c.rotation ? "<h3>How to fight</h3><ol class=\"miles\">" + c.rotation.map(function (r) { return "<li>" + r + "</li>"; }).join("") + "</ol>" : "") +
           "</section>" +
           "<section><h3>At level 60</h3><p>" + c.endgame + "</p>" +
-            "<h3>Class milestones to 20</h3><ul class=\"miles\">" + spells + "</ul>" +
+            (E ? '<ul class="endpairs">' + E.picks.map(function (p) { return "<li><strong>" + p[0] + ":</strong> " + p[1] + (p[2] ? " <code>" + p[2] + "</code>" : "") + "<br><span>" + p[3] + "</span></li>"; }).join("") + '</ul><p class="note"><a href="endgame.html#' + k + '">Full level 60 checklist</a></p>' : "") +
+            "<h3>Class milestones</h3><ul class=\"miles\">" + spells + "</ul>" +
           "</section>" +
         "</div>" +
         '<div class="classcard-grid build-grid">' +
           "<section><h3>Best races</h3><ul class=\"tiers\">" + picks + "</ul></section>" +
           "<section><h3>Professions</h3>" + profs + "</section>" +
         "</div>" +
-        '<footer class="classcard-foot"><span>1–20 guide for:</span> ' + raceLinks + "</footer>" +
+        '<footer class="classcard-foot"><span>Leveling guide for:</span> ' + raceLinks + "</footer>" +
       "</article>";
     }).join("");
     reveal(out);
   }
+  /* talent order as a table; rows past `shown` fold away so a 10-60 order doesn't bury the page */
+  function talentTable(c, shown) {
+    var rows = c.talents.rows.map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>"; });
+    var head = '<table class="talents"><tbody>';
+    var html = head + rows.slice(0, shown).join("") + "</tbody></table>";
+    if (rows.length > shown) html += '<details class="more-talents"><summary>Levels ' + c.talents.rows[shown][0].split("–")[0] + "–60</summary>" + head + rows.slice(shown).join("") + "</tbody></table></details>";
+    html += '<p class="note">' + (c.talents.exact ? "" : "Published as bands, not point by point: fill each band in the order shown. ") +
+      (c.talents.src ? "Order: " + c.talents.src + ". " : "") + "Levels assume your first point at 10; the Legacy perk Talented moves them up to 5 levels earlier." + "</p>" +
+      (c.talents.alt ? '<p class="note">' + c.talents.alt + "</p>" : "");
+    return html;
+  }
+
   /* ---------------- races, tiers and professions (build-data.js) ---------------- */
   function tierBadge(t) { return '<span class="tier tier-' + t + '">' + F.TIER[t] + "</span>"; }
   function sortedTiers(cls) {
@@ -182,7 +196,7 @@
       }).join("") + "</tr>";
     }).join("");
     box.innerHTML = '<div class="matrix-scroll"><table class="matrix"><thead><tr><td></td>' + head + "</tr></thead><tbody>" + rows + "</tbody></table></div>" +
-      '<p class="legend"><span class="cell tier-3">★★★</span> Top pick <span class="cell tier-2">★★</span> Strong <span class="cell tier-1">★</span> Fine · <span class="nope">·</span> not available. Click a cell for its 1–20 guide; hover for the reason.</p>';
+      '<p class="legend"><span class="cell tier-3">★★★</span> Top pick <span class="cell tier-2">★★</span> Strong <span class="cell tier-1">★</span> Fine · <span class="nope">·</span> not available. Click a cell for its leveling guide; hover for the reason.</p>';
   }
 
   /* =================================================================== professions page */
@@ -195,6 +209,8 @@
     }).join("");
     $("#pairs").innerHTML = '<table class="pairs"><thead><tr><th scope="col">Class</th><th scope="col">Level with</th><th scope="col">At 60</th></tr></thead><tbody>' + byClass + "</tbody></table>";
 
+    var note = document.getElementById("prof-end-note");
+    if (note) note.textContent = F.profEndNote;
     var groups = [["gather", "Gathering"], ["craft", "Crafting"], ["secondary", "Secondary: take all three"]];
     $("#proflist").innerHTML = groups.map(function (g) {
       var ids = Object.keys(F.professions).filter(function (id) { return F.professions[id].type === g[0]; });
@@ -215,6 +231,51 @@
       }).join("") + "</div>";
     }).join("");
     reveal($("#proflist"));
+  }
+
+  /* =================================================================== level 60 page */
+  function renderEndgame() {
+    var E = F.endgame;
+    function rows(list) { return list.map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>"; }).join(""); }
+    function tbl(list) { return '<table class="talents wide"><tbody>' + rows(list) + "</tbody></table>"; }
+    function fill(id, html) { var el = document.getElementById(id); if (el) el.innerHTML = html; }
+
+    fill("eg-raids", E.raids.map(function (r) {
+      return '<article class="frame profcard"><h4>' + r.name + ' <span class="lv">' + r.size + " players</span></h4><p class=\"makes\">" + r.bosses + (r.bosses > 1 ? " bosses" : " boss") + " · " + r.where + "</p><p>" + r.note + '</p><p class="pair-label">Attunement</p><p>' + r.attune + "</p></article>";
+    }).join(""));
+    fill("eg-rules", E.raidRules.map(function (r) { return "<li>" + r + "</li>"; }).join(""));
+    fill("eg-attune", ["Alliance", "Horde"].map(function (f) {
+      return '<section><h3 class="' + f.toLowerCase() + '-h">' + f + "</h3><ol class=\"miles\">" + E.attune[f].map(function (s) { return "<li>" + s + "</li>"; }).join("") + "</ol></section>";
+    }).join(""));
+    fill("eg-dungeons", '<table class="talents wide"><thead><tr><th scope="col">Dungeon</th><th scope="col">Level</th><th scope="col">Where</th><th scope="col">Why go</th></tr></thead><tbody>' +
+      E.dungeons.map(function (d) { return "<tr><td>" + d[0] + "</td><td>" + d[1] + "</td><td>" + d[2] + "</td><td>" + d[3] + "</td></tr>"; }).join("") + "</tbody></table>");
+    fill("eg-ladder", E.ladder.map(function (l, i) {
+      return '<li class="step step-gear"><div class="step-body"><p class="step-meta"><span class="lv">' + (i + 1) + "</span></p><h4>" + l[0] + "</h4><p>" + l[1] + "</p>" + (l[2] ? '<p class="verify">' + l[2] + "</p>" : "") + "</div></li>";
+    }).join(""));
+    fill("eg-ladder-src", E.ladderSrc);
+    fill("eg-stats", tbl(E.stats) + '<p class="verify">' + E.statsVerify + "</p>");
+    fill("eg-consumables", tbl(E.consumables));
+    fill("eg-enchants", tbl(E.enchants));
+    fill("eg-reps", tbl(E.reps) + '<p class="verify">' + E.repsVerify + "</p>");
+    fill("eg-mount", E.mount);
+    fill("eg-pvp", E.pvp.map(function (p) { return "<li>" + p + "</li>"; }).join(""));
+    fill("eg-tiers", '<p class="verify">' + E.tiers.note + '</p><div class="guide-grid">' + E.tiers.dps.map(function (t) {
+      return "<section><h3>Raid damage: " + t[0] + "</h3>" + '<table class="talents tierlist"><tbody>' + t[1].map(function (r) { return '<tr><td><span class="tier tier-' + r[0] + '">' + r[0] + "</span></td><td>" + r[1] + "</td></tr>"; }).join("") + "</tbody></table></section>";
+    }).join("") + "</div><p>" + E.tiers.agree + "</p><p><strong>Tanks:</strong> " + E.tiers.tanks + "</p><p><strong>Healers:</strong> " + E.tiers.healers + "</p><p><strong>Leveling:</strong> " + E.tiers.leveling + "</p>");
+
+    var keys = Object.keys(E.classes);
+    fill("eg-classnav", keys.map(function (k) { return '<a href="#' + k + '" style="--cc:' + F.classes[k].color + '">' + F.classes[k].name + "</a>"; }).join(""));
+    fill("eg-classes", keys.map(function (k) {
+      var c = E.classes[k], C = F.classes[k], P = C.profs;
+      return '<article class="frame classcard" id="' + k + '" style="--cc:' + C.color + '"><header class="classcard-head"><h2>' + C.name + '</h2><p class="roles">' + uniqueRoles(C) + "</p></header>" +
+        "<p>" + c.summary + '</p><div class="classcard-grid"><section><h3>Specs</h3><ul class="endpairs">' +
+        c.picks.map(function (p) { return "<li><strong>" + p[0] + ":</strong> " + p[1] + (p[2] ? " <code>" + p[2] + "</code>" : "") + "<br><span>" + p[3] + "</span></li>"; }).join("") + "</ul></section>" +
+        "<section><h3>Stats</h3><p>" + c.stats + '</p><h3>Professions at 60</h3><ul class="endpairs">' + P.end.map(function (e) {
+          return "<li><strong>" + e[0] + ":</strong> " + profPair(e[1]) + "<br><span>" + e[2] + "</span></li>"; }).join("") + "</ul></section></div>" +
+        '<footer class="classcard-foot"><a class="race-link" href="classes.html#' + k + '">Leveling build and talent order</a></footer></article>';
+    }).join("") + '<p class="note" style="text-align:center">' + E.classNote + "</p>");
+    fill("eg-sources", E.sources.map(function (s) { return '<li><a href="' + s[1] + '">' + s[0] + "</a></li>"; }).join(""));
+    fill("eg-checked", E.checked);
   }
 
   function uniqueRoles(c) {
@@ -264,41 +325,16 @@
     }).join("") + '<p class="hint">Stars show how well this race suits each class: ★★★ top pick, ★★ strong, ★ fine. Full grid on the <a href="classes.html">class page</a>.</p>';
   }
 
-  function buildSteps(race, cls) {
-    var R = F.races[race], C = F.classes[cls], route = F.routes[R.start];
-    var steps = [];
-    route.steps.forEach(function (s, i) {
-      steps.push({ id: "r" + i, from: s[0], to: s[1], title: s[2], html: s[3], use: s[4] || [], opts: s[5] || {}, kind: (s[5] && s[5].kind) || "route", order: 0 });
-    });
-    var combo = F.combos[race + "-" + cls] || [];
-    var comboLevels = {};
-    combo.forEach(function (m, i) {
-      comboLevels[m[5] || m[0]] = true;
-      steps.push({ id: "x" + i, from: m[0], to: m[0], title: m[1], html: m[2], use: m[3] || [], opts: { verify: m[4] }, kind: "class", order: 1 });
-    });
-    C.milestones.forEach(function (m, i) {
-      if (comboLevels[m[0]]) return; // a race-specific version replaces the generic one
-      steps.push({ id: "c" + i, from: m[0], to: m[0], title: m[1], html: m[2], use: m[3] || [], opts: {}, kind: "class", order: 1 });
-    });
-    F.common.forEach(function (m, i) {
-      steps.push({ id: "g" + i, from: m[0], to: m[0], title: m[1], html: m[2], use: m[3] || [], opts: {}, kind: "gear", order: 2 });
-    });
-    var P = C.profs, nudge = F.raceProf[race];
-    F.profSteps.forEach(function (m, i) {
-      var html = m[2].replace("{class}", C.name)
-        .replace("{p1}", F.professions[P.level[0]].name).replace("{p2}", F.professions[P.level[1]].name)
-        .replace("{why}", P.levelWhy)
-        .replace("{race}", nudge ? "As a " + R.name + ", " + F.professions[nudge[0]].name + " is worth a look: " + nudge[1] : "");
-      steps.push({ id: "p" + i, from: m[0], to: m[0], title: m[1], html: html, use: m[3] || [], opts: {}, kind: "prof", order: 1.5 });
-    });
-    steps.sort(function (a, b) {
-      if (a.kind === "setup") return -1; if (b.kind === "setup") return 1;
-      return a.from - b.from || a.order - b.order;
-    });
-    return steps;
-  }
+  var buildSteps = F.steps; /* lives in build-data.js so the Coach and the addon builder share it */
 
-  var BRACKETS = [[1, 5, "The first steps"], [6, 10, "Talents unlock"], [11, 15, "Leaving home"], [16, 20, "First dungeons"]];
+  var BRACKETS = [[1, 5, "The first steps"], [6, 10, "Talents unlock"], [11, 15, "Leaving home"], [16, 20, "First dungeons"],
+    [21, 25, "Out into the world"], [26, 30, "Contested ground"], [31, 35, "The long middle"], [36, 40, "Earning your mount"],
+    [41, 45, "Deserts and jungles"], [46, 50, "The last old zones"], [51, 55, "Endgame zones"], [56, 60, "The road to 60"]];
+  var CAP = BRACKETS[BRACKETS.length - 1][1];
+  function bracketOf(level) {
+    for (var i = 0; i < BRACKETS.length; i++) if (level >= BRACKETS[i][0] && level <= BRACKETS[i][1]) return i;
+    return level > CAP ? BRACKETS.length - 1 : 0;
+  }
 
   function renderGuide() {
     var out = $("#guide");
@@ -314,12 +350,11 @@
     var done = load("lvl:" + key, []);
 
     var racials = R.racials.map(function (r) { return "<li><strong>" + r[0] + "</strong>: " + r[1] + "</li>"; }).join("");
-    var talentRows = C.talents.rows.map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>"; }).join("");
 
     // addon loadout: every addon this guide calls for
     var used = {};
     steps.forEach(function (s) { s.use.forEach(function (u) { used[typeof u === "string" ? u : u[0]] = 1; }); });
-    ["questie", "wisp", "pawn", "dj", "bis", "atlas"].forEach(function (k) { used[k] = 1; });
+    ["questie", "wisp", "pawn", "dj", "bis", "atlas", "gearquest"].forEach(function (k) { used[k] = 1; });
     var loadout = Object.keys(used).map(function (k) {
       var a = F.addons[k];
       return '<li class="q-' + a.q + '"><strong>' + a.name + "</strong>" + (a.cmd ? " <code>" + a.cmd + "</code>" : "") +
@@ -334,51 +369,89 @@
       '<div class="guide-grid">' +
         "<section><h3>Racials that matter</h3><ul>" + racials + "</ul></section>" +
         "<section><h3>Level as " + C.level + ' <a class="small" href="classes.html#' + cls + '">class guide</a></h3><p>' + C.levelWhy + "</p>" +
-          '<table class="talents"><tbody>' + talentRows + "</tbody></table></section>" +
+          talentTable(C, 6) + "</section>" +
       "</div></div>" +
       buildCard(race, cls) +
       '<details class="frame loadout" data-reveal open><summary>Addon loadout for this guide</summary><ul>' + loadout + "</ul>" +
       '<p class="note">Missing ones install with <code>tools/install_addons.py</code> on the <a href="index.html#addons">main page</a>, or from CurseForge with WoW Forever selected.</p></details>';
 
-    BRACKETS.forEach(function (b) {
-      var inB = steps.filter(function (s) { return s.from >= b[0] && s.from <= b[1]; });
+    var me = load("me", null);
+    var myLevel = me && me.race === race && me.cls === cls ? me.level : null;
+    html += '<form class="frame levelset" data-reveal><label for="mylevel">I’m level</label> <input id="mylevel" type="number" inputmode="numeric" min="1" max="' + CAP + '" value="' + (myLevel || "") + '" placeholder="?"> ' +
+      '<button type="submit" class="pick">Jump there</button> <span class="hint">Ticks off everything below your level and opens your bracket. ' +
+      'Or let the <a href="coach.html">Coach</a> read it from the game.</span></form>';
+
+    steps.forEach(function (s) { s.bracket = bracketOf(s.from); });
+    BRACKETS.forEach(function (b, bi) {
+      var inB = steps.filter(function (s) { return s.bracket === bi; });
       if (!inB.length) return;
-      html += '<section class="bracket"><h3 class="bracket-h"><span>Level ' + b[0] + "–" + b[1] + "</span> " + b[2] + '</h3><ol class="steps">';
+      html += '<details class="bracket" data-bracket="' + bi + '"><summary class="bracket-h"><span>Level ' + b[0] + "–" + b[1] + "</span> " + b[2] + '<em class="bracket-count"></em></summary><ol class="steps">';
       inB.forEach(function (s) {
         var lv = s.from === s.to ? s.from : s.from + "–" + s.to;
-        var d = s.opts.dungeon && F.dungeons[s.opts.dungeon];
+        var ds = [].concat(s.opts.dungeon || []).map(function (k) { return F.dungeons[k]; });
         html += '<li class="step step-' + s.kind + '"><label class="step-check"><input type="checkbox" data-step="' + s.id + '"' + (done.indexOf(s.id) !== -1 ? " checked" : "") + '><span class="sr">Done</span></label>' +
           '<div class="step-body"><p class="step-meta"><span class="lv">' + lv + "</span>" + kindLabel(s.kind) + "</p>" +
           "<h4>" + s.title + "</h4><p>" + s.html + "</p>" +
-          (d ? '<div class="dungeon"><p><strong>' + d.name + "</strong>" + (d.isNew ? ' <span class="new">new</span>' : "") + " · level " + d.lvl + " · " + d.where + "</p>" +
-               (d.quests ? "<p>Quests: " + d.quests + "</p>" : "") + (d.loot ? "<p>" + d.loot + "</p>" : "") + "</div>" : "") +
+          ds.map(function (d) {
+            return '<div class="dungeon"><p><strong>' + d.name + "</strong>" + (d.isNew ? ' <span class="new">new</span>' : "") + " · level " + d.lvl + " · " + d.where + "</p>" +
+               (d.quests ? "<p>Quests: " + d.quests + "</p>" : "") + (d.loot ? "<p>" + d.loot + "</p>" : "") + (d.verify ? '<p class="verify">' + d.verify + "</p>" : "") + "</div>";
+          }).join("") +
           (s.opts.verify ? '<p class="verify">Verify in game: ' + s.opts.verify + "</p>" : "") +
           (s.use.length ? '<p class="chips">' + s.use.map(addonChip).join("") + "</p>" : "") +
           "</div></li>";
       });
-      html += "</ol></section>";
+      html += "</ol></details>";
     });
-    html += '<div class="frame next20" data-reveal><h3>Level 20</h3><p>That’s the end of this guide. When you get there, the 20–30 route for ' + (R.short || R.name) + " " + C.name + " comes next.</p></div>";
+    html += '<div class="frame next20" data-reveal><h3>Level ' + CAP + '</h3><p>That’s the leveling done. The <a href="endgame.html#' + cls + '">Level 60 page</a> covers what to do next as a ' + C.name + ": dungeons to run, gear to chase, and the raid checklist.</p></div>";
     out.innerHTML = html;
     reveal(out);
 
     var boxes = Array.prototype.slice.call(out.querySelectorAll("[data-step]"));
+    var byId = {};
+    steps.forEach(function (s) { byId[s.id] = s; });
+    var sections = Array.prototype.slice.call(out.querySelectorAll("details.bracket"));
     function sync(announce, box) {
       done = boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.getAttribute("data-step"); });
       save("lvl:" + key, done);
       var lastLevel = 1;
-      boxes.forEach(function (b, i) {
+      boxes.forEach(function (b) {
         b.closest(".step").classList.toggle("is-done", b.checked);
-        if (b.checked) lastLevel = Math.max(lastLevel, steps[i].to);
+        if (b.checked) lastLevel = Math.max(lastLevel, byId[b.getAttribute("data-step")].to);
       });
-      updateBar({ n: done.length, total: boxes.length, level: lastLevel });
+      sections.forEach(function (sec) {
+        var inSec = sec.querySelectorAll("[data-step]"), n = sec.querySelectorAll("[data-step]:checked").length;
+        sec.querySelector(".bracket-count").textContent = n + " / " + inSec.length;
+        sec.classList.toggle("all-done", n === inSec.length);
+      });
+      updateBar({ n: done.length, total: boxes.length, level: myLevel || Math.min(lastLevel, CAP) });
       if (announce && box && box.checked) {
         var c = centerOf(box); sparks(c[0], c[1], 10); floatText(c[0] + 30, c[1] - 10, "+1", "xp");
-        if (done.length === boxes.length) showBanner("Level 20!");
+        if (done.length === boxes.length) showBanner("Level " + CAP + "!");
       }
     }
     boxes.forEach(function (b) { b.addEventListener("change", function () { sync(true, b); }); });
     sync(false);
+
+    /* open the bracket you are in: your saved level if you gave one, else the first with an unticked step */
+    function openAt(bi, scroll) {
+      sections.forEach(function (sec) { sec.open = Number(sec.getAttribute("data-bracket")) === bi; });
+      var target = out.querySelector('details.bracket[data-bracket="' + bi + '"]');
+      if (target && scroll) target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    }
+    var firstOpen = sections.filter(function (sec) { return !sec.classList.contains("all-done"); })[0];
+    openAt(myLevel ? bracketOf(myLevel) : firstOpen ? Number(firstOpen.getAttribute("data-bracket")) : 0, false);
+
+    $(".levelset", out).addEventListener("submit", function (e) {
+      e.preventDefault();
+      var lv = Math.max(1, Math.min(CAP, parseInt($("#mylevel", out).value, 10) || 0));
+      if (!lv) return;
+      save("me", { race: race, cls: cls, level: lv });
+      myLevel = lv;
+      /* a step counts as behind you when its whole level range is below your level */
+      boxes.forEach(function (b) { var s = byId[b.getAttribute("data-step")]; if (s.to < lv || (s.kind === "setup" && lv > 1)) b.checked = true; });
+      sync(false);
+      openAt(bracketOf(lv), true);
+    });
   }
   function buildCard(race, cls) {
     var C = F.classes[cls], t = C.tiers[race];
@@ -410,6 +483,7 @@
 
   reveal(document); // static frames (picker, explainer) fade in too
 
+  if (page === "endgame") renderEndgame();
   if (page === "professions") {
     renderProfessions();
     if (location.hash) { var pt = document.getElementById(location.hash.slice(1)); if (pt) setTimeout(function () { pt.scrollIntoView(); }, 0); }

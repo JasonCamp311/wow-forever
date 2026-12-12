@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cinzel+Decorative:wght@700;900&family=Alegreya:ital,wght@0,400;0,600;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202611081500">
-<link rel="stylesheet" href="pages.css?v=202611081500">
+<link rel="stylesheet" href="style.css?v=202612120010">
+<link rel="stylesheet" href="pages.css?v=202612120010">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l4 10 10 4-10 4-4 10-4-10-10-4 10-4z' fill='%23ffd479'/%3E%3C/svg%3E">
 </head>
 <body data-page="professions" class="subpage">
@@ -22,7 +22,9 @@
     <li><a href="classes.html">Classes</a></li>
     <li><a href="professions.html" aria-current="page">Professions</a></li>
     <li><a href="pets.html">Pets</a></li>
-    <li><a href="leveling.html">Leveling<span class="long"> 1–20</span></a></li>
+    <li><a href="leveling.html">Leveling<span class="long"> 1–60</span></a></li>
+    <li><a href="endgame.html">Level 60</a></li>
+    <li><a href="coach.html">Coach</a></li>
   </ul>
 </nav>
 
@@ -39,19 +41,19 @@
         <li>Two primary professions, plus Cooking, First Aid and Fishing for free. No new professions; the cap is still 300.</li>
         <li>Your first quest in every starting zone hands out a <strong>gathering manual</strong>, so you can start Mining, Herbalism or Skinning without a trainer.</li>
         <li>Ranks now need a character level too. Gathering opens earlier so you can farm while leveling.</li>
-        <li><strong>Cooking matters for leveling:</strong> every cooked meal gives +5% XP from kills for 15 minutes.</li>
-        <li><strong>First Aid now makes healing potions</strong>, from Peacebloom, Briarthorn and Bruiseweed.</li>
+        <li><strong>Cooking matters for leveling:</strong> most cooked meals give +5% XP from kills for 15 minutes.</li>
+        <li><strong>First Aid now makes the healing potions</strong>, Minor to Major. Alchemy keeps elixirs, flasks and mana potions.</li>
         <li>Over 600 new recipes. Many leveling crafts are <strong>bind on pickup</strong>, so you only get them by having the profession.</li>
         <li>No passive bonuses: Mining no longer gives Stamina, and Skinning no longer gives crit.</li>
         <li>A new reagent bag slot. Tailors make the bags (6 and 12 slots).</li>
-        <li>Waylaid Supplies crates return. Turn them in for Merchant's Favor, which buys recipes and profession titles.</li>
+        <li>Waylaid Crates return. Turn them in for Merchant's Favor, which buys recipes. Craftsman's Writs became one-time quests on 8 December, and two new quests (<em>You're Hired!</em>, <em>Special Deliveries</em>) give 3,000 and 4,000 reputation.</li>
         <li>Every profession has <strong>camp objects</strong> that buff your group for an hour. Tier 1 comes at skill 20 from the starting-zone <em>Camping 101</em> quest. Tiers 2 and 3 come from blueprints dropped by dungeon bosses.</li>
         <li>Reaching 150, 225 and 300 can earn account-wide Legacy points. <span class="verify">Sources disagree on whether gathering professions count.</span></li>
       </ul>
       <table class="talents ranks">
         <thead><tr><th scope="col">Rank</th><th scope="col">Skill cap</th><th scope="col">Crafting opens</th><th scope="col">Gathering opens</th></tr></thead>
         <tbody>
-          <tr><td>Apprentice</td><td>75</td><td>level 5</td><td>level 1</td></tr>
+          <tr><td>Apprentice</td><td>75</td><td>level 5 <span class="verify">or 1; sources disagree</span></td><td>level 1</td></tr>
           <tr><td>Journeyman</td><td>150</td><td>level 10</td><td>any level</td></tr>
           <tr><td>Expert</td><td>225</td><td>level 20</td><td>level 10</td></tr>
           <tr><td>Artisan</td><td>300</td><td>level 35</td><td>level 25</td></tr>
@@ -61,19 +63,23 @@
 
     <div class="chapter-head small-head"><h2>Pick your pair</h2><p class="chapter-sub">Level with your armor crafter and the gatherer that feeds it, then swap one at 60 if your role wants something else. Gnomes lean Engineering (20% fewer backfires) and Tauren lean Herbalism (Cultivation).</p></div>
     <div class="frame" style="padding:1rem 1.6rem" id="pairs" data-reveal></div>
-    <p class="note" style="text-align:center">Want gold more than gear? Take two gatherers in launch week: the auction house starts empty, and Mining + Herbalism has the most buyers. Sell with Auctionator.</p>
+    <p class="note" style="text-align:center">Want gold more than gear? Two gatherers is still the safe choice: Herbalism sells best, then Mining. Sell with Auctionator.</p>
+    <p class="note" style="text-align:center" id="prof-end-note"></p>
 
     <div id="proflist"></div>
   </section>
   <footer>
-    <p>Checked against Blizzard, Wowhead, Icy Veins and Warcraft Tavern on <span class="updated"></span>. Forever is a week old and Blizzard is still tuning it; anything marked "verify in game" disagreed between sources.</p>
+    <p>Checked against Blizzard, Wowhead, Icy Veins and Warcraft Tavern on <span class="updated"></span>. Blizzard still tunes Forever every week; anything marked "verify in game" had one source or sources that disagreed.</p>
     <p>Fan-made and unofficial. Not affiliated with or endorsed by Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment.</p>
   </footer>
 </main>
 <div class="banner" role="status" aria-live="polite"><span class="banner-text"></span></div>
 <div class="fct" aria-hidden="true"></div>
-<script src="guide-data.js?v=202611151200"></script>
-<script src="build-data.js?v=202611081500"></script>
-<script src="pages.js?v=202611081500"></script>
+<script src="guide-data.js?v=202612120010"></script>
+<script src="leveling60-data.js?v=202612120010"></script>
+<script src="class60-data.js?v=202612120010"></script>
+<script src="build-data.js?v=202612120010"></script>
+<script src="endgame-data.js?v=202612120010"></script>
+<script src="pages.js?v=202612120010"></script>
 </body>
 </html>
