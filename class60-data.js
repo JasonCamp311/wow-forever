@@ -211,6 +211,7 @@
   A.guidelime.what = "a free route engine with a Forever build (7 December). It needs Questie and a guide pack: TUGs covers both factions, Sage is Alliance only.";
   A.atlas.url = "https://www.curseforge.com/wow/addons/atlasloot-classic-forever";
   A.atlas.cmd = "/al";
+  A.atlas.installed = false; /* the installer still pulls an older AtlasLoot project */
   A.atlas.name = "AtlasLoot Classic Forever";
   A.atlas.what = "loot tables by boss with BiS tooltips. Take Sliccer's AtlasLoot Classic Forever, which is updated daily.";
   A.dbm.what = "boss timers, including the new Forever dungeons and the three raids.";

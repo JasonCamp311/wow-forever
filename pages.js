@@ -423,7 +423,7 @@
         sec.querySelector(".bracket-count").textContent = n + " / " + inSec.length;
         sec.classList.toggle("all-done", n === inSec.length);
       });
-      updateBar({ n: done.length, total: boxes.length, level: myLevel || Math.min(lastLevel, CAP) });
+      updateBar({ n: done.length, total: boxes.length, level: Math.min(Math.max(myLevel || 1, lastLevel), CAP) });
       if (announce && box && box.checked) {
         var c = centerOf(box); sparks(c[0], c[1], 10); floatText(c[0] + 30, c[1] - 10, "+1", "xp");
         if (done.length === boxes.length) showBanner("Level " + CAP + "!");
