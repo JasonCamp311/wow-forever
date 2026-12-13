@@ -169,6 +169,16 @@
       "First Aid": "It is free, and in Forever it makes the healing potions as well as bandages.",
       "Fishing": "It feeds Cooking, and its Fish Bowl camp object gives the group 8% to all stats."
     },
+    /* class spells that come from a quest, not the trainer: [level, exact spell name]. The matching class step explains where. */
+    learn: {
+      druid: [[10, "Bear Form"], [16, "Aquatic Form"], [20, "Cat Form"]],
+      warrior: [[10, "Defensive Stance"], [30, "Berserker Stance"]],
+      paladin: [[12, "Redemption"]]
+    },
+    /* long buffs each class should keep up while questing (only checked when the spell is known) */
+    buffs: { druid: ["Mark of the Wild", "Thorns"], priest: ["Power Word: Fortitude", "Inner Fire"], mage: ["Arcane Intellect"] },
+    /* spells nobody needs a button for */
+    barSkip: ["Attack", "Shoot", "Auto Shot"],
     mounts: [
       { level: 40, cost: 100, name: "Riding", hint: "Paladins and Warlocks get theirs free from a class quest. Honored with your own capital takes 10% off." },
       { level: 60, cost: 1000, name: "Fast riding", hint: "Quests from level 48 up pay extra gold. Paladin and Warlock class mounts include the skill." }

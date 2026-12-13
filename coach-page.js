@@ -51,14 +51,33 @@
       return '<li class="finding sev-' + f.sev + '"><span class="sev">' + icon[f.sev] + '</span><span class="area">' + f.area + "</span><span>" + f.text + "</span></li>";
     }).join("");
 
+    var xp = r.xp && r.level < F.coach.cap ? r.xp : null;
+    var xpLine = xp ? '<p class="xpline"><span class="xpbar"><i style="width:' + Math.round(xp.cur / xp.max * 100) + '%"></i></span>' +
+      (xp.max - xp.cur).toLocaleString() + " XP to level " + (r.level + 1) + (xp.rested ? " · " + xp.rested.toLocaleString() + " rested" : "") +
+      (r.nextTalent ? " · next talent point: <strong>" + esc(r.nextTalent) + "</strong>" : "") + "</p>" : "";
+    var next = r.next.map(function (f) {
+      return '<li class="sev-' + f.sev + '"><span class="area">' + f.area + "</span><span>" + f.text + "</span></li>";
+    }).join("");
+    var now = r.route[r.route.length - 1];
+    var then = now ? '<p class="then">Then keep questing: <strong>' + now.title + "</strong> (levels " + now.from + "–" + now.to + "), below.</p>" : "";
+    var scores = r.scores.map(function (s) {
+      return '<li class="score sev-' + s.tone + '"><span class="score-area">' + s.area + '</span><span class="score-bar"><i style="width:' + s.score + '%"></i></span><span class="score-label">' + s.label + "</span></li>";
+    }).join("");
+    var gear = r.gear.map(function (g) {
+      return '<li class="' + (g.weak ? "weak" : "") + '"><span class="gslot">' + esc(g.label) + '</span><span class="gname q-' + esc(String(g.quality || "none").toLowerCase()) + '">' + (g.name ? esc(g.name) : "empty") + '</span><span class="gilvl">' + (g.name ? "item level " + g.ilvl : "") + "</span></li>";
+    }).join("");
+
     out.innerHTML = '<div class="frame coach-card" style="--cc:' + (C ? C.color : "#ffd479") + '">' + picker +
       '<p class="kicker">' + esc(r.faction || "") + (r.zone ? " · in " + esc(r.zone) : "") + " · " + window.Coach.gold(r.gold) + "</p>" +
-      "<h2>" + esc(r.name || "Your character") + ' <small>level ' + r.level + " " + esc(r.raceName || "") + " " + esc(r.className || "") + "</small></h2>" +
+      "<h2>" + esc(r.name || "Your character") + ' <small>level ' + r.level + " " + esc(r.raceName || "") + " " + esc(r.className || "") + "</small></h2>" + xpLine +
       (age !== null ? '<p class="note">Snapshot from ' + when.toLocaleString() + (age >= 24 ? ". That is " + Math.round(age / 24) + " day" + (age >= 48 ? "s" : "") + " old: /wowstate and /reload in game for a fresh one." : ".") + (r.stale ? " Parts of it were kept from an earlier snapshot." : "") + "</p>" : "") +
       (guideLink ? '<p><a class="pick" href="' + guideLink + '">Open my ' + esc(r.className) + " guide at level " + r.level + "</a></p>" :
         '<p class="verify">This race and class is not in the guide, so there is no route for it.</p>') +
       "</div>" +
-      '<div class="frame coach-card"><h3>Get stronger</h3>' + (findings ? '<ul class="findings">' + findings + "</ul>" : "<p>Nothing to fix.</p>") + "</div>" +
+      '<div class="frame coach-card do-next"><h3>Do these first</h3>' + (next ? '<ol class="nextlist">' + next + "</ol>" : "<p>Nothing is holding this character back. Keep questing.</p>") + then + "</div>" +
+      (scores ? '<div class="frame coach-card"><h3>Where you stand</h3><p class="note">Weakest first. Each bar drops for every open item in that area below.</p><ul class="scores">' + scores + "</ul></div>" : "") +
+      '<div class="frame coach-card"><h3>Everything the snapshot shows</h3>' + (findings ? '<ul class="findings">' + findings + "</ul>" : "<p>Nothing to fix.</p>") + "</div>" +
+      (gear ? '<div class="frame coach-card"><h3>Gear, weakest slot first</h3><ul class="gearlist">' + gear + "</ul></div>" : "") +
       (r.route.length ? '<div class="coach-steps"><h3 class="bracket-h"><span>Level ' + r.level + '</span> Where to quest now</h3><ol class="steps">' + r.route.map(stepHtml).join("") + "</ol></div>" : "") +
       (r.classSteps.length ? '<div class="coach-steps"><h3 class="bracket-h"><span>Soon</span> Coming up in the next few levels</h3><ol class="steps">' + r.classSteps.map(stepHtml).join("") + "</ol></div>" : "");
     out.scrollIntoView({ behavior: "smooth", block: "start" });

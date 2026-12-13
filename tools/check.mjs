@@ -43,6 +43,8 @@ if (process.argv[2]) {
     const r = Coach.analyze(db.characters[c.key], F);
     console.log(`\n== level ${r.level} ${r.raceName} ${r.className} -> guide ${r.race}-${r.cls}, ${r.route.length} route step(s), ${r.classSteps.length} upcoming`);
     for (const s of r.route) console.log(`   route ${s.from}-${s.to}: ${s.title}`);
+    r.next.forEach((f, i) => console.log(`   NEXT ${i + 1}. ${f.area}: ${f.text.replace(/<[^>]+>/g, "")}`));
+    console.log("   scores: " + r.scores.map((s) => `${s.area} ${s.score} (${s.label})`).join(", ") + (r.nextTalent ? ` | next talent: ${r.nextTalent}` : ""));
     for (const f of r.findings) console.log(`   [${f.sev}] ${f.area}: ${f.text.replace(/<[^>]+>/g, "")}`);
   }
 }

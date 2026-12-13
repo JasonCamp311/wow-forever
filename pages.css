@@ -353,11 +353,34 @@ ol.miles { padding-left: 1.3rem; }
 .finding .sev { font: 700 .66rem var(--mono); text-transform: uppercase; letter-spacing: .05em; color: #0b0b0b; background: var(--s); padding: .12em .45em; border-radius: 3px; text-align: center; }
 .finding .area { font-family: var(--display); font-weight: 700; font-size: .85rem; color: var(--parchment-dim); }
 .sev-do { --s: #ff6b5a; } .sev-tip { --s: #6fb7ff; } .sev-ok { --s: #3ddc4a; }
+.xpline { margin: 0 0 .6rem; font-size: .95rem; color: var(--parchment-dim); display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; }
+.xpline strong { color: var(--parchment); }
+.xpbar { flex: 0 0 9rem; height: .5rem; border-radius: 3px; background: #00000070; border: 1px solid #c9a24a55; overflow: hidden; }
+.xpbar i { display: block; height: 100%; background: #a56cff; }
+.do-next { border-color: var(--gold-hi); }
+.nextlist { margin: 0; padding: 0; list-style: none; counter-reset: nx; display: grid; gap: .7rem; }
+.nextlist li { counter-increment: nx; display: grid; grid-template-columns: 2.4rem 1fr; gap: 0 .8rem; align-items: start; font-size: 1.08rem; }
+.nextlist li::before { content: counter(nx); grid-row: 1 / 3; width: 2.4rem; height: 2.4rem; display: grid; place-items: center; border-radius: 50%; font: 900 1.15rem var(--display); color: #0b0b0b; background: var(--s); }
+.nextlist .area { font: 700 .8rem var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--s); }
+.then { margin: .9rem 0 0; padding-top: .7rem; border-top: 1px solid #c9a24a33; }
+.scores, .gearlist { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; }
+.score { display: grid; grid-template-columns: 9.5rem 1fr 6rem; gap: .8rem; align-items: center; }
+.score-area { font-family: var(--display); font-weight: 700; font-size: .92rem; }
+.score-bar { height: .7rem; border-radius: 4px; background: #00000070; border: 1px solid #ffffff18; overflow: hidden; }
+.score-bar i { display: block; height: 100%; background: var(--s); }
+.score-label { font: 700 .72rem var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--s); text-align: right; }
+.gearlist li { display: grid; grid-template-columns: 7rem 1fr auto; gap: .7rem; padding: .3rem .6rem; border-left: 3px solid transparent; background: #00000028; border-radius: 0 4px 4px 0; font-size: .98rem; }
+.gearlist li.weak { border-left-color: #ff6b5a; }
+.gslot { font-family: var(--display); font-size: .82rem; color: var(--parchment-dim); text-transform: capitalize; }
+.gilvl { font: .78rem var(--mono); color: var(--parchment-dim); }
+.q-poor { color: #9d9d9d; } .q-common { color: #fff; } .q-uncommon { color: var(--q-uncommon); } .q-rare { color: var(--q-rare); } .q-epic { color: var(--q-epic); } .q-none { color: #ff6b5a; font-style: italic; }
 .coach-steps { margin-bottom: 1.5rem; }
 .coach-steps .bracket-h { font-family: var(--display); color: var(--gold-hi); }
 a.pick { text-decoration: none; display: inline-block; }
 @media (max-width: 760px) {
   .finding { grid-template-columns: 3.2rem 1fr; }
+  .score { grid-template-columns: 1fr 5.5rem; } .score-bar { grid-column: 1 / -1; grid-row: 2; }
+  .gearlist li { grid-template-columns: 5.5rem 1fr; } .gilvl { grid-column: 2; }
   .finding > span:last-child { grid-column: 1 / -1; }
   .coach-card, .levelset { padding: 1rem; }
   .pagelinks a, .actionbar .pagelinks li a { padding: .3rem .38rem; font-size: .68rem; }
