@@ -54,7 +54,7 @@
     var xp = r.xp && r.level < F.coach.cap ? r.xp : null;
     var xpLine = xp ? '<p class="xpline"><span class="xpbar"><i style="width:' + Math.round(xp.cur / xp.max * 100) + '%"></i></span>' +
       (xp.max - xp.cur).toLocaleString() + " XP to level " + (r.level + 1) + (xp.rested ? " · " + xp.rested.toLocaleString() + " rested" : "") +
-      (r.nextTalent ? " · next talent point: <strong>" + esc(r.nextTalent) + "</strong>" : "") + "</p>" : "";
+      (r.nextTalent ? " · next talent point: <strong>" + esc(r.nextTalent) + "</strong>" + (r.talentBuild ? " (" + esc(r.talentBuild) + ")" : "") : "") + "</p>" : "";
     var next = r.next.map(function (f) {
       return '<li class="sev-' + f.sev + '"><span class="area">' + f.area + "</span><span>" + f.text + "</span></li>";
     }).join("");

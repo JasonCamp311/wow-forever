@@ -7,7 +7,7 @@ import { readFileSync } from "node:fs";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
 globalThis.window = globalThis;
-for (const f of ["guide-data", "leveling60-data", "class60-data", "build-data", "endgame-data"]) require(join(root, f + ".js"));
+for (const f of ["guide-data", "leveling60-data", "class60-data", "build-data", "endgame-data", "talent-data"]) require(join(root, f + ".js"));
 const F = globalThis.FOREVER, Coach = require(join(root, "coach.js")), LuaSV = require(join(root, "lua-sv.js"));
 let bad = 0;
 const fail = (m) => { bad++; console.log("FAIL " + m); };
@@ -34,6 +34,14 @@ for (const [k, C] of Object.entries(F.classes)) {
   for (const p of C.profs.level.concat(...C.profs.end.map((e) => e[1]))) if (!F.professions[p]) fail(`${k}: unknown profession ${p}`);
   const last = C.talents.rows[C.talents.rows.length - 1][0];
   if (!/60/.test(last)) fail(`${k}: talent rows stop at ${last}`);
+}
+for (const k of Object.keys(F.classes)) {
+  const bs = (F.talentBuilds.classes[k] || []);
+  if (bs.length < 2) fail(`${k}: fewer than two talent builds`);
+  for (const b of bs) {
+    if (b.points.length !== 51) fail(`${b.id}: ${b.points.length} talent points`);
+    const n = {}; b.points.forEach((i) => { n[i] = (n[i] || 0) + 1; if (n[i] > b.nodes[i][1]) fail(`${b.id}: ${b.nodes[i][0]} over max rank`); });
+  }
 }
 console.log(`${combos} guides checked, ${bad} problem(s)`);
 

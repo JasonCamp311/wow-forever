@@ -85,10 +85,22 @@
           return "<strong>" + t[0] + "</strong> " + (have[t[0]] || 0) + "/" + t[1];
         }).join(", ") + ". Yours differ, which is fine if it's on purpose; a respec costs gold.", 30);
       } else if (due.length) add("ok", "Talents", "Your talents match the " + C.level + " leveling order so far.");
-      /* the next point, from the class page's order, when it is an exact one */
-      var rows = (C.talents && C.talents.exact && C.talents.rows) || [];
-      var row = rows.filter(function (r) { var m = /^(\d+)(?:\D+(\d+))?/.exec(r[0]); return m && level + 1 >= +m[1] && level + 1 <= +(m[2] || m[1]); })[0];
-      if (row && level < K.cap) out.nextTalent = row[1];
+      /* the next point: find the build these talents follow best, then its first point not yet taken */
+      var builds = (F.talentBuilds && F.talentBuilds.classes[cls]) || [], best = null, bestFit = -1;
+      builds.forEach(function (b) {
+        var want = {}, fit = 0;
+        b.points.forEach(function (ni) { want[b.nodes[ni][0]] = (want[b.nodes[ni][0]] || 0) + 1; });
+        Object.keys(have).forEach(function (n) { fit += Math.min(have[n], want[n] || 0); });
+        if (fit > bestFit) { bestFit = fit; best = b; }
+      });
+      if (best && level < K.cap) {
+        var got = {};
+        for (var pi = 0; pi < best.points.length; pi++) {
+          var node = best.nodes[best.points[pi]];
+          got[node[0]] = (got[node[0]] || 0) + 1;
+          if (got[node[0]] > (have[node[0]] || 0)) { out.nextTalent = node[0] + " " + got[node[0]] + "/" + node[1]; out.talentBuild = best.title; break; }
+        }
+      }
     }
 
     /* ---- gear */

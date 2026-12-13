@@ -315,6 +315,20 @@ details.bracket.all-done > summary { opacity: .65; }
 .levelset input { width: 4.2rem; padding: .35rem .5rem; font: 600 1.05rem var(--mono); color: var(--gold-hi); background: #0a0806; border: 1px solid #c9a24a88; border-radius: 4px; text-align: center; }
 .levelset .hint { flex: 1 1 16rem; margin: 0; font-size: .92rem; }
 .more-talents { margin: .2rem 0 .5rem; }
+.tbuilds { margin: .6rem 0 .5rem; }
+.tbuilds .pick { font-size: .78rem; padding: .35em .7em; }
+.tsum { font-size: .95rem; margin: .3rem 0 .5rem; color: var(--parchment-dim); }
+.tsum strong { color: var(--gold-hi); }
+.tlevels td { padding: .16rem 0; vertical-align: top; }
+.tlevels td:first-child { width: 2.6rem; }
+.trank { font: .78rem var(--mono); color: var(--parchment-dim); }
+.twhy { font-size: .88rem; font-style: italic; color: var(--parchment-dim); }
+.kind-talent { color: #ffb86b; }
+.step-talent { border-left-color: #ff9a3d; }
+.tstep { display: grid; grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr)); gap: .15rem 1.2rem; }
+.tl-build { grid-column: 1 / -1; font-family: var(--display); font-weight: 700; font-size: .9rem; color: var(--gold-hi); }
+.tl-build .small { font-family: var(--serif); font-weight: 400; margin-left: .5rem; }
+.tl b { display: inline-block; min-width: 1.7rem; font: 600 .85rem var(--mono); color: var(--gold-hi); }
 .more-talents summary { cursor: pointer; color: var(--gold-hi); font-family: var(--display); font-weight: 700; font-size: .92rem; }
 .talents code, .endpairs code { font: 600 .8rem var(--mono); color: var(--gold-hi); background: #ffffff10; padding: .05em .4em; border-radius: 3px; }
 ol.miles { padding-left: 1.3rem; }

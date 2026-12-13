@@ -1,0 +1,8 @@
+## Interface: 16001
+## Title: Step Meter
+## Notes: Counts your character's steps and shows how far that gets you: across your state, the country, the world, the ocean floor, the Moon. /steps
+## Author: Forever Field Guide
+## Version: 1.0.0
+## SavedVariables: StepMeterDB
+
+Core.lua

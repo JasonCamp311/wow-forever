@@ -105,7 +105,7 @@
         var star = s[0] === c.level ? ' <span class="lvl-pick">Level as this</span>' : "";
         return '<li class="spec' + (s[0] === c.level ? " picked" : "") + '"><h4>' + s[0] + star + "</h4><p class=\"roles\">" + roleBadges(s[1]) + "</p><p>" + s[2] + "</p></li>";
       }).join("");
-      var talents = talentTable(c, 8);
+      var talents = talentPlan(k, 10);
       var E = F.endgame && F.endgame.classes[k];
       var allRaces = raceList(k);
       var raceLinks = allRaces.map(function (r) {
@@ -136,6 +136,69 @@
     }).join("");
     reveal(out);
   }
+  /* ---------------- talents for every level, several builds per class (talent-data.js) ---------------- */
+  function talentBuildsFor(cls) { return (F.talentBuilds && F.talentBuilds.classes[cls]) || []; }
+  function pickedBuild(cls) {
+    var bs = talentBuildsFor(cls), id = load("tb:" + cls, null);
+    return bs.filter(function (b) { return b.id === id; })[0] || bs[0];
+  }
+  /* [{ level, name, rank, max, tree, why }], one per level from 10 */
+  function talentPoints(b) {
+    var have = {};
+    return b.points.map(function (ni, i) {
+      var n = b.nodes[ni];
+      have[ni] = (have[ni] || 0) + 1;
+      return { level: F.talentBuilds.first + i, name: n[0], rank: have[ni], max: n[1], tree: b.trees[n[2]], why: n[3] };
+    });
+  }
+  function talentPlanInner(cls, shown) {
+    var c = F.classes[cls], bs = talentBuildsFor(cls), T = F.talentBuilds;
+    if (!bs.length) return talentTable(c, shown);
+    var b = pickedBuild(cls);
+    var rows = talentPoints(b).map(function (p) {
+      return "<tr><td>" + p.level + "</td><td><strong>" + esc(p.name) + '</strong> <span class="trank">' + p.rank + "/" + p.max + "</span>" +
+        (p.rank === 1 ? '<br><span class="twhy">' + esc(p.tree) + ": " + esc(p.why) + "</span>" : "") + "</td></tr>";
+    });
+    var head = '<table class="talents tlevels"><tbody>';
+    var split = b.split.map(function (n, i) { return n ? n + " " + esc(b.trees[i]) : ""; }).filter(Boolean).join(" / ");
+    return '<p class="pick-row tbuilds" role="group" aria-label="Talent build">' + bs.map(function (x) {
+        return '<button type="button" class="pick" data-tbuild="' + x.id + '" aria-pressed="' + (x === b) + '">' + esc(x.title) + "</button>";
+      }).join("") + "</p>" +
+      '<p class="tsum"><strong>' + split + "</strong> at 60. " + esc(b.style) + ". Solo: " + esc(b.solo) + " Group: " + esc(b.group) +
+      (b.needs.length ? " You need: " + esc(b.needs.join("; ").toLowerCase()) + "." : "") + "</p>" +
+      head + rows.slice(0, shown).join("") + "</tbody></table>" +
+      '<details class="more-talents"><summary>Levels ' + (T.first + shown) + "–60</summary>" + head + rows.slice(shown).join("") + "</tbody></table></details>" +
+      '<p class="note">One point per level from 10; the Legacy perk Talented moves them up to 5 levels earlier. Orders are <a href="' + T.url + '">' + T.src + "</a>’s plans, written for client build " + T.build + " on " + T.reviewed +
+      ". Blizzard has tuned talents since: if a talent is gone or has moved in your tree, take the nearest one in the same tree and carry on." +
+      (b.unknowns.length ? " Open question from the source: " + esc(b.unknowns.join(" ")) : "") + "</p>" +
+      '<details class="more-talents"><summary>Another published ' + c.level + " order</summary>" + talentTable(c, 99) + "</details>";
+  }
+  function talentPlan(cls, shown) {
+    return '<div class="tplan" data-tplan="' + cls + '" data-shown="' + shown + '">' + talentPlanInner(cls, shown) + "</div>";
+  }
+  /* the picked build's points for levels from..to, for a step in the leveling guide */
+  function talentStepHtml(cls, from, to) {
+    var b = pickedBuild(cls);
+    return '<span class="tl-build">' + esc(b.title) + ' <a class="small" href="#talent-plan">change build</a></span>' + talentPoints(b).filter(function (p) { return p.level >= from && p.level <= to; }).map(function (p) {
+      return '<span class="tl"><b>' + p.level + "</b> " + esc(p.name) + ' <span class="trank">' + p.rank + "/" + p.max + "</span></span>";
+    }).join("");
+  }
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-tbuild]");
+    if (!btn) return;
+    var box = btn.closest("[data-tplan]"), cls = box.getAttribute("data-tplan");
+    save("tb:" + cls, btn.getAttribute("data-tbuild"));
+    var open = Array.prototype.map.call(box.querySelectorAll("details"), function (d) { return d.open; });
+    box.innerHTML = talentPlanInner(cls, +box.getAttribute("data-shown"));
+    Array.prototype.forEach.call(box.querySelectorAll("details"), function (d, i) { d.open = !!open[i]; });
+    var again = box.querySelector('[aria-pressed="true"]');
+    if (again) again.focus();
+    Array.prototype.forEach.call(document.querySelectorAll("[data-tstep]"), function (el) {
+      var r = el.getAttribute("data-tstep").split("-");
+      el.innerHTML = talentStepHtml(cls, +r[0], +r[1]);
+    });
+  });
+
   /* talent order as a table; rows past `shown` fold away so a 10-60 order doesn't bury the page */
   function talentTable(c, shown) {
     var rows = c.talents.rows.map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td></tr>"; });
@@ -347,6 +410,19 @@
     var R = F.races[race], C = F.classes[cls], route = F.routes[R.start];
     var key = race + "-" + cls;
     var steps = buildSteps(race, cls);
+    /* one talent step per bracket, filled from the build picked in the planner above */
+    if (talentBuildsFor(cls).length) {
+      BRACKETS.forEach(function (b, bi) {
+        var from = Math.max(b[0], F.talentBuilds.first);
+        if (from > b[1]) return;
+        steps.push({ id: "t" + bi, from: from, to: b[1], title: "Talent points: level " + (from === b[1] ? from : from + "–" + b[1]),
+                     html: '<span class="tstep" data-tstep="' + from + "-" + b[1] + '">' + talentStepHtml(cls, from, b[1]) + "</span>", use: [], opts: {}, kind: "talent", order: 1.2 });
+      });
+      steps.sort(function (a, b) {
+        if (a.kind === "setup") return -1; if (b.kind === "setup") return 1;
+        return a.from - b.from || a.order - b.order;
+      });
+    }
     var done = load("lvl:" + key, []);
 
     var racials = R.racials.map(function (r) { return "<li><strong>" + r[0] + "</strong>: " + r[1] + "</li>"; }).join("");
@@ -368,8 +444,8 @@
       (R.pack ? '<p class="note">Skyborne need the Skyborne Heroic Pack or a higher edition.</p>' : "") +
       '<div class="guide-grid">' +
         "<section><h3>Racials that matter</h3><ul>" + racials + "</ul></section>" +
-        "<section><h3>Level as " + C.level + ' <a class="small" href="classes.html#' + cls + '">class guide</a></h3><p>' + C.levelWhy + "</p>" +
-          talentTable(C, 6) + "</section>" +
+        '<section id="talent-plan"><h3>Level as ' + C.level + ' <a class="small" href="classes.html#' + cls + '">class guide</a></h3><p>' + C.levelWhy + "</p>" +
+          talentPlan(cls, 6) + "</section>" +
       "</div></div>" +
       buildCard(race, cls) +
       '<details class="frame loadout" data-reveal open><summary>Addon loadout for this guide</summary><ul>' + loadout + "</ul>" +
@@ -466,7 +542,7 @@
       "</div></div>";
   }
   function kindLabel(k) {
-    return { prof: '<span class="kind kind-prof">Professions</span>', setup: '<span class="kind">Setup</span>',route: '<span class="kind kind-route">Questing</span>', "class": '<span class="kind kind-class">Class</span>', gear: '<span class="kind kind-gear">Gear &amp; addons</span>' }[k] || "";
+    return { talent: '<span class="kind kind-talent">Talents</span>', prof: '<span class="kind kind-prof">Professions</span>', setup: '<span class="kind">Setup</span>',route: '<span class="kind kind-route">Questing</span>', "class": '<span class="kind kind-class">Class</span>', gear: '<span class="kind kind-gear">Gear &amp; addons</span>' }[k] || "";
   }
 
   function updateBar(p) {
