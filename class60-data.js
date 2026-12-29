@@ -194,13 +194,13 @@
 
   C.warrior.endgame = "Fury for damage (A tier), Protection to tank, Arms for cleave and PvP.";
   C.paladin.endgame = "Retribution is A tier for damage. Holy is the tank healer, Protection the magic and AoE tank.";
-  C.hunter.endgame = "Marksmanship and melee Survival are ahead of Beast Mastery after the December nerfs; sources disagree on how good Survival is.";
-  C.rogue.endgame = "Subtlety is the top raid spec on every list since 7 December, with Assassination close behind. Combat is simpler and the only one that cleaves.";
-  C.priest.endgame = "Holy is one of the two best raid healers. Discipline for tank healing, Shadow for damage (B tier).";
+  C.hunter.endgame = "Marksmanship and melee Survival are ahead of Beast Mastery after the December nerfs; sources disagree on how good Survival is. <a href=\"mains.html\">Which class should I main?</a>";
+  C.rogue.endgame = "Subtlety is the top raid spec on every list since 7 December, with Assassination close behind. Combat is simpler and the only one that cleaves. <a href=\"mains.html\">Which class should I main?</a>";
+  C.priest.endgame = "Holy is one of the two best raid healers. Discipline for tank healing, Shadow for damage (B tier). <a href=\"mains.html\">Which class should I main?</a>";
   C.shaman.endgame = "Enhancement is S tier on both big lists. Restoration heals; the lists split on how good it is.";
   C.mage.endgame = "Fire or Arcane for raids. Frost is last on every damage list, so respec at 60.";
   C.warlock.endgame = "Affliction is the raid pick (A or S). Demonology and Destruction trail it.";
-  C.druid.endgame = "Feral bear is the top tank and Restoration one of the two best healers. Cat is A tier. Balance is B after its rework.";
+  C.druid.endgame = "Feral bear is the top tank and Restoration one of the two best healers. Cat is A tier. Balance is B after its rework. <a href=\"mains.html\">Which class should I main?</a>";
 
   C.shaman.races.forEach(function (r) { if (r[0] === "dwarf") r[1] = "Alliance's only Shaman. Stoneform and +1% hit."; });
   F.races.undead.racials[1] = ["Touch of the Grave", "attacks can deal 4% of your max health as damage and heal you (15 s cooldown; the damage was 5% before 8 December)."];
